@@ -26,7 +26,6 @@ class ArticleServiceTest {
 
     private ArticleService service;
 
-    // Константы — не создаём в setUp, они не меняются
     private static final Article EXISTING_ARTICLE = new Article(1, "Java Basics", 100);
     private static final Article ANOTHER_ARTICLE = new Article(2, "Advanced Java", 50);
 
@@ -35,7 +34,6 @@ class ArticleServiceTest {
         service = new ArticleService(repository);
     }
 
-    // ===== Тесты для save =====
 
     @Test
     void save_shouldReturnGeneratedId() {
@@ -46,8 +44,6 @@ class ArticleServiceTest {
         assertEquals(1, id);
         verify(repository, times(1)).save(any(Article.class));
     }
-
-    // ===== Тесты для findById =====
 
     @Test
     void findById_shouldReturnArticleWhenExists() {
@@ -73,8 +69,6 @@ class ArticleServiceTest {
         verify(repository, never()).update(any());
     }
 
-    // ===== Тесты для findByField =====
-
     @Test
     void findByField_shouldReturnArticleWhenExists() {
         when(repository.findByTitle("Java Basics")).thenReturn(Optional.of(EXISTING_ARTICLE));
@@ -93,8 +87,6 @@ class ArticleServiceTest {
                 () -> service.findByField("Nonexistent")
         );
     }
-
-    // ===== Тесты для findAll =====
 
     @Test
     void findAll_shouldReturnAllArticles() {
@@ -116,8 +108,6 @@ class ArticleServiceTest {
 
         assertTrue(result.isEmpty());
     }
-
-    // ===== Тесты для update =====
 
     @Test
     void update_shouldUpdateExistingArticle() {
@@ -155,8 +145,6 @@ class ArticleServiceTest {
 
         verify(repository, never()).update(any());
     }
-
-    // ===== Тесты для deleteById =====
 
     @Test
     void deleteById_shouldDeleteExistingArticle() {
